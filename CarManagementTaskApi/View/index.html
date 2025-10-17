@@ -1,0 +1,769 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+            header h1 {
+                font-size: 2.5em;
+                margin-bottom: 10px;
+            }
+
+            header p {
+                opacity: 0.9;
+                font-size: 1.1em;
+            }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #6c757d;
+            transition: all 0.3s ease;
+            border: none;
+            background: none;
+            font-size: 1.1em;
+        }
+
+            .tab:hover {
+                background: #e9ecef;
+                color: #495057;
+            }
+
+            .tab.active {
+                background: white;
+                color: #667eea;
+                border-bottom: 3px solid #667eea;
+            }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s;
+        }
+
+            .tab-content.active {
+                display: block;
+            }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid #e9ecef;
+        }
+
+            .form-card h2 {
+                color: #667eea;
+                margin-bottom: 20px;
+                font-size: 1.5em;
+            }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #495057;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+            input[type="file"] {
+                padding: 8px;
+                cursor: pointer;
+            }
+
+        .image-preview-container {
+            max-width: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+            .image-preview-container img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            }
+
+        .btn-edit {
+            background: #17a2b8;
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9em;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9em;
+            margin-left: 5px;
+        }
+
+            .btn-edit:hover, .btn-delete:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+            .modal.active {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+            .modal-header h2 {
+                color: #667eea;
+            }
+
+        .close {
+            font-size: 2em;
+            cursor: pointer;
+            color: #6c757d;
+            transition: color 0.3s;
+        }
+
+            .close:hover {
+                color: #dc3545;
+            }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+        }
+
+            .empty-state svg {
+                width: 100px;
+                height: 100px;
+                margin-bottom: 20px;
+                opacity: 0.3;
+            }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+
+            .btn-edit, .btn-delete {
+                display: block;
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Car Management System</h1>
+            <p>Manage your car brands and inventory</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('brands')">Brands</button>
+            <button class="tab" onclick="switchTab('cars')">Cars</button>
+        </div>
+
+        <!-- Brands Tab -->
+        <div id="brands-tab" class="tab-content active">
+            <div class="form-card">
+                <h2>Add New Brand</h2>
+                <form id="brand-form">
+                    <div class="form-group">
+                        <label>Brand Name *</label>
+                        <input type="text" id="brand-name" required maxlength="100">
+                    </div>
+                    <div class="form-group">
+                        <label>Country</label>
+                        <input type="text" id="brand-country" maxlength="100">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Brand</button>
+                </form>
+            </div>
+
+            <h2>Brands List</h2>
+            <table id="brands-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Country</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="brands-tbody">
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            <div>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                                </svg>
+                                <p>No brands added yet. Start by adding your first brand!</p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Cars Tab -->
+        <div id="cars-tab" class="tab-content">
+            <div class="form-card">
+                <h2>Add New Car</h2>
+                <form id="car-form">
+                    <div class="form-group">
+                        <label>Brand *</label>
+                        <select id="car-brand" required>
+                            <option value="">Select a brand</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Model *</label>
+                        <input type="text" id="car-model" required maxlength="100">
+                    </div>
+                    <div class="form-group">
+                        <label>Year *</label>
+                        <input type="number" id="car-year" required min="1900" max="2030">
+                    </div>
+                    <div class="form-group">
+                        <label>Color</label>
+                        <input type="text" id="car-color" maxlength="50">
+                    </div>
+                    <div class="form-group">
+                        <label>Price *</label>
+                        <input type="number" id="car-price" required step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Car Image</label>
+                        <input type="file" id="car-image" accept="image/*">
+                        <div id="image-preview" style="margin-top: 10px;"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Car</button>
+                </form>
+            </div>
+
+            <h2>Cars List</h2>
+            <table id="cars-table">
+                <thead>
+                    <tr>
+                        <th>Brand</th>
+                        <th>Model</th>
+                        <th>Year</th>
+                        <th>Color</th>
+                        <th>Price</th>
+                        <th>Image</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="cars-tbody">
+                    <tr>
+                        <td colspan="7" class="empty-state">
+                            <div>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+                                </svg>
+                                <p>No cars added yet. Start by adding your first car!</p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Edit Brand Modal -->
+    <div id="edit-brand-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Brand</h2>
+                <span class="close" onclick="closeModal('edit-brand-modal')">&times;</span>
+            </div>
+            <form id="edit-brand-form">
+                <input type="hidden" id="edit-brand-id">
+                <div class="form-group">
+                    <label>Brand Name *</label>
+                    <input type="text" id="edit-brand-name" required maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label>Country</label>
+                    <input type="text" id="edit-brand-country" maxlength="100">
+                </div>
+                <button type="submit" class="btn btn-primary">Update Brand</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Car Modal -->
+    <div id="edit-car-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Car</h2>
+                <span class="close" onclick="closeModal('edit-car-modal')">&times;</span>
+            </div>
+            <form id="edit-car-form">
+                <input type="hidden" id="edit-car-id">
+                <div class="form-group">
+                    <label>Brand *</label>
+                    <select id="edit-car-brand" required>
+                        <option value="">Select a brand</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Model *</label>
+                    <input type="text" id="edit-car-model" required maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label>Year *</label>
+                    <input type="number" id="edit-car-year" required min="1900" max="2030">
+                </div>
+                <div class="form-group">
+                    <label>Color</label>
+                    <input type="text" id="edit-car-color" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label>Price *</label>
+                    <input type="number" id="edit-car-price" required step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Image Path</label>
+                    <input type="text" id="edit-car-image">
+                </div>
+                <button type="submit" class="btn btn-primary">Update Car</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let brands = [];
+        let cars = [];
+        let brandIdCounter = 1;
+        let carIdCounter = 1;
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById(tab + '-tab').classList.add('active');
+        }
+
+        function updateBrandDropdowns() {
+            const selects = [document.getElementById('car-brand'), document.getElementById('edit-car-brand')];
+            selects.forEach(select => {
+                const currentValue = select.value;
+                select.innerHTML = '<option value="">Select a brand</option>';
+                brands.forEach(brand => {
+                    const option = document.createElement('option');
+                    option.value = brand.id;
+                    option.textContent = brand.name;
+                    select.appendChild(option);
+                });
+                select.value = currentValue;
+            });
+        }
+
+        function renderBrands() {
+            const tbody = document.getElementById('brands-tbody');
+            if (brands.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="empty-state">
+                        <div><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                        </svg><p>No brands added yet. Start by adding your first brand!</p></div></td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = brands.map(brand => `
+                    <tr>
+                        <td>${brand.name}</td>
+                        <td>${brand.country || '-'}</td>
+                        <td>${new Date(brand.createdAt).toLocaleDateString()}</td>
+                        <td>
+                            <button class="btn btn-edit" onclick="editBrand(${brand.id})">Edit</button>
+                            <button class="btn btn-delete" onclick="deleteBrand(${brand.id})">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+        }
+
+        function renderCars() {
+            const tbody = document.getElementById('cars-tbody');
+            if (cars.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="empty-state">
+                        <div><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+                        </svg><p>No cars added yet. Start by adding your first car!</p></div></td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = cars.map(car => {
+                const brand = brands.find(b => b.id === car.brandId);
+                const imageHtml = car.imageData ?
+                    `<div class="image-preview-container"><img src="${car.imageData}" alt="${car.model}"></div>` :
+                    '-';
+                return `
+                        <tr>
+                            <td>${brand ? brand.name : 'Unknown'}</td>
+                            <td>${car.model}</td>
+                            <td>${car.year}</td>
+                            <td>${car.color || '-'}</td>
+                            <td>${car.price.toLocaleString()}</td>
+                            <td>${imageHtml}</td>
+                            <td>
+                                <button class="btn btn-edit" onclick="editCar(${car.id})">Edit</button>
+                                <button class="btn btn-delete" onclick="deleteCar(${car.id})">Delete</button>
+                            </td>
+                        </tr>
+                    `;
+            }).join('');
+        }
+
+        document.getElementById('brand-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const brand = {
+                id: brandIdCounter++,
+                name: document.getElementById('brand-name').value,
+                country: document.getElementById('brand-country').value,
+                createdAt: new Date().toISOString()
+            };
+            brands.push(brand);
+            renderBrands();
+            updateBrandDropdowns();
+            e.target.reset();
+        });
+
+        document.getElementById('car-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fileInput = document.getElementById('car-image');
+            const file = fileInput.files[0];
+
+            const car = {
+                id: carIdCounter++,
+                brandId: parseInt(document.getElementById('car-brand').value),
+                model: document.getElementById('car-model').value,
+                year: parseInt(document.getElementById('car-year').value),
+                color: document.getElementById('car-color').value,
+                price: parseFloat(document.getElementById('car-price').value),
+                imageData: null,
+                imageName: file ? file.name : null,
+                createdAt: new Date().toISOString()
+            };
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    car.imageData = event.target.result;
+                    cars.push(car);
+                    renderCars();
+                };
+                reader.readAsDataURL(file);
+            } else {
+                cars.push(car);
+                renderCars();
+            }
+
+            e.target.reset();
+            document.getElementById('image-preview').innerHTML = '';
+        });
+
+        function editBrand(id) {
+            const brand = brands.find(b => b.id === id);
+            document.getElementById('edit-brand-id').value = brand.id;
+            document.getElementById('edit-brand-name').value = brand.name;
+            document.getElementById('edit-brand-country').value = brand.country;
+            document.getElementById('edit-brand-modal').classList.add('active');
+        }
+
+        function editCar(id) {
+            const car = cars.find(c => c.id === id);
+            document.getElementById('edit-car-id').value = car.id;
+            document.getElementById('edit-car-brand').value = car.brandId;
+            document.getElementById('edit-car-model').value = car.model;
+            document.getElementById('edit-car-year').value = car.year;
+            document.getElementById('edit-car-color').value = car.color;
+            document.getElementById('edit-car-price').value = car.price;
+
+            const previewDiv = document.getElementById('edit-image-preview');
+            if (car.imageData) {
+                previewDiv.innerHTML = `<div class="image-preview-container"><img src="${car.imageData}" alt="${car.model}"></div>`;
+            } else {
+                previewDiv.innerHTML = '';
+            }
+
+            document.getElementById('edit-car-modal').classList.add('active');
+        }
+
+        function deleteBrand(id) {
+            if (confirm('Are you sure you want to delete this brand?')) {
+                brands = brands.filter(b => b.id !== id);
+                renderBrands();
+                updateBrandDropdowns();
+            }
+        }
+
+        function deleteCar(id) {
+            if (confirm('Are you sure you want to delete this car?')) {
+                cars = cars.filter(c => c.id !== id);
+                renderCars();
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        document.getElementById('edit-brand-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = parseInt(document.getElementById('edit-brand-id').value);
+            const brand = brands.find(b => b.id === id);
+            brand.name = document.getElementById('edit-brand-name').value;
+            brand.country = document.getElementById('edit-brand-country').value;
+            renderBrands();
+            updateBrandDropdowns();
+            closeModal('edit-brand-modal');
+        });
+
+        document.getElementById('edit-car-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = parseInt(document.getElementById('edit-car-id').value);
+            const car = cars.find(c => c.id === id);
+            const fileInput = document.getElementById('edit-car-image');
+            const file = fileInput.files[0];
+
+            car.brandId = parseInt(document.getElementById('edit-car-brand').value);
+            car.model = document.getElementById('edit-car-model').value;
+            car.year = parseInt(document.getElementById('edit-car-year').value);
+            car.color = document.getElementById('edit-car-color').value;
+            car.price = parseFloat(document.getElementById('edit-car-price').value);
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    car.imageData = event.target.result;
+                    car.imageName = file.name;
+                    renderCars();
+                    closeModal('edit-car-modal');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                renderCars();
+                closeModal('edit-car-modal');
+            }
+        });
+
+        window.onclick = (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        };
+
+        // Image preview handlers
+        document.getElementById('car-image').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            const previewDiv = document.getElementById('image-preview');
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    previewDiv.innerHTML = `<div class="image-preview-container"><img src="${event.target.result}" alt="Preview"></div>`;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                previewDiv.innerHTML = '';
+            }
+        });
+
+        document.getElementById('edit-car-image').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            const previewDiv = document.getElementById('edit-image-preview');
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    previewDiv.innerHTML = `<div class="image-preview-container"><img src="${event.target.result}" alt="Preview"></div>`;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                previewDiv.innerHTML = '';
+            }
+        });
+
+        updateBrandDropdowns();
+    </script>
+</body>
+</html>
