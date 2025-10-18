@@ -19,9 +19,9 @@ namespace CarManagementTaskApi.Controllers
         }
 
         [HttpGet]
-        public IActionResult GetAll()
+        public async Task<IActionResult> GetAll()
         {
-            var brands = _dbContext.Brands.ToList();
+            var brands = await _dbContext.Brands.ToListAsync();
 
             var brandDtos = brands.Select(b => new
             {
@@ -36,9 +36,9 @@ namespace CarManagementTaskApi.Controllers
         }
 
         [HttpGet("{id}")]
-        public IActionResult GetById(int id)
+        public async Task< IActionResult> GetById(int id)
         {
-            var brand = _dbContext.Brands.FirstOrDefault(x => x.Id == id);
+            var brand = await _dbContext.Brands.FirstOrDefaultAsync(x => x.Id == id);
 
             if (brand == null)
                 return NotFound();
@@ -56,7 +56,7 @@ namespace CarManagementTaskApi.Controllers
         }
 
         [HttpPost]
-        public IActionResult Create ([FromBody] BrandCreateDto createDto)
+        public async Task< IActionResult> Create ([FromBody] BrandCreateDto createDto)
         {
             var brand = new Brand
             {
@@ -65,17 +65,17 @@ namespace CarManagementTaskApi.Controllers
                 CreatedAt = createDto.CreatedAt
             };
 
-            _dbContext.Brands.Add(brand);
-            _dbContext.SaveChanges();
+            await _dbContext.Brands.AddAsync(brand);
+            await _dbContext.SaveChangesAsync();
 
             return CreatedAtAction(nameof(GetById), new { id = brand.Id }, createDto);
         }
 
         [HttpPut("{id}")]
-        public IActionResult Update( int id, [FromBody] BrandUpdateDto updateDto)
+        public async Task<IActionResult> Update( int id, [FromBody] BrandUpdateDto updateDto)
         {
 
-            var brand = _dbContext.Brands.Find(id);
+            var brand = await _dbContext.Brands.FindAsync(id);
             if(brand == null)
                 return NotFound();
 
@@ -83,19 +83,19 @@ namespace CarManagementTaskApi.Controllers
             brand.Country = updateDto.Country;
             brand.CreatedAt = updateDto.CreatedAt;
 
-            _dbContext.SaveChanges();
+            await _dbContext.SaveChangesAsync();
             return NoContent();
         }
 
         [HttpDelete]
-        public IActionResult Delete([FromBody] int id)
+        public async Task< IActionResult> Delete([FromBody] int id)
         {
-            var brand = _dbContext.Brands.FirstOrDefault(b => b.Id == id);
+            var brand = await _dbContext.Brands.FirstOrDefaultAsync(b => b.Id == id);
             if (brand == null) 
                 return NotFound();
 
             _dbContext.Brands.Remove(brand);
-            _dbContext.SaveChanges();
+            await _dbContext.SaveChangesAsync();
 
             return NoContent();
         }

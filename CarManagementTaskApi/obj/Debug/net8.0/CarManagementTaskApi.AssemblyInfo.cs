@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CarManagementTaskApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7b454e8a45c315b0d35eb26310d9e6e426b5e289")]
 [assembly: System.Reflection.AssemblyProductAttribute("CarManagementTaskApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CarManagementTaskApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

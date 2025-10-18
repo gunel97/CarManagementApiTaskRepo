@@ -22,9 +22,9 @@ namespace CarManagementTaskApi.Controllers
         }
 
         [HttpGet]
-        public IActionResult GetAll()
+        public async Task<IActionResult> GetAll()
         {
-            var cars = _dbContext.Cars.Include(x => x.Brand).ToList() ;
+            var cars = await _dbContext.Cars.Include(x => x.Brand).ToListAsync() ;
 
             var carDtos = cars.Select(c => new
             {
@@ -43,9 +43,9 @@ namespace CarManagementTaskApi.Controllers
         }
 
         [HttpGet("{id}")]
-        public IActionResult GetById(int id)
+        public async Task<IActionResult> GetById(int id)
         {
-            var car = _dbContext.Cars.Include(x => x.Brand).FirstOrDefault(x=>x.Id==id);
+            var car = await _dbContext.Cars.Include(x => x.Brand).FirstOrDefaultAsync(x=>x.Id==id);
             
             if (car == null)
                 return NotFound();
@@ -94,8 +94,8 @@ namespace CarManagementTaskApi.Controllers
                 BrandId=createDto.BrandId,
             };
 
-            _dbContext.Cars.Add(car);
-            _dbContext.SaveChanges();
+            await _dbContext.Cars.AddAsync(car);
+            await _dbContext.SaveChangesAsync();
 
             return CreatedAtAction(nameof(GetById), new { id = car.Id }, createDto);
         }
@@ -103,7 +103,7 @@ namespace CarManagementTaskApi.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, CarUpdateDto updateDto)
         {
-            var car = _dbContext.Cars.Find(id);
+            var car = await _dbContext.Cars.FindAsync(id);
             if (car == null)
                 return NotFound();
 
@@ -137,14 +137,14 @@ namespace CarManagementTaskApi.Controllers
             car.ImagePath = filePath;
             car.BrandId = updateDto.BrandId;
 
-            _dbContext.SaveChanges();
+            await _dbContext.SaveChangesAsync();
             return NoContent();
         }
 
         [HttpDelete]
-        public IActionResult Delete([FromBody] int id)
+        public async Task<IActionResult> Delete([FromBody] int id)
         {
-            var car = _dbContext.Cars.FirstOrDefault(c => c.Id == id);
+            var car = await _dbContext.Cars.FirstOrDefaultAsync(c => c.Id == id);
             if (car == null)
                 return NotFound();
 
@@ -153,7 +153,7 @@ namespace CarManagementTaskApi.Controllers
                 System.IO.File.Delete(oldFilePath);
 
             _dbContext.Cars.Remove(car);
-            _dbContext.SaveChanges();
+            await _dbContext.SaveChangesAsync();
 
             return NoContent();
         }

@@ -144,3 +144,4 @@ C:\Users\Lenovo\source\repos\CarManagementTaskApi\CarManagementTaskApi\obj\Debug
 C:\Users\Lenovo\source\repos\CarManagementTaskApi\CarManagementTaskApi\obj\Debug\net8.0\CarManagementTaskApi.pdb
 C:\Users\Lenovo\source\repos\CarManagementTaskApi\CarManagementTaskApi\obj\Debug\net8.0\CarManagementTaskApi.genruntimeconfig.cache
 C:\Users\Lenovo\source\repos\CarManagementTaskApi\CarManagementTaskApi\obj\Debug\net8.0\ref\CarManagementTaskApi.dll
+C:\Users\Lenovo\source\repos\CarManagementTaskApi\CarManagementTaskApi\obj\Debug\net8.0\CarManagementTaskApi.sourcelink.json
